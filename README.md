@@ -12,6 +12,12 @@ Standalone volume mixer for [dux-shell](https://github.com/duxlabs-dev/dux-shell
 - Sliders snap to round values (quarters by default, every 10 or off) and respond to the scroll wheel.
 - Games launched through Steam, Proton or Wine are named and iconed from the game itself.
 
+## Per-app output
+
+Open **Output device** under an app and choose a device to move its current playback streams together. The active device is highlighted when all streams share it. Reopen the list to refresh after external routing changes. Devices hidden in DMS are omitted. The system default stays unchanged. New streams follow the audio server’s routing policy.
+
+Requires PipeWire with PulseAudio compatibility, `pactl` with JSON support (libpulse on Arch), and plugin process permission. Run `node tests/routing.cjs` to check stream matching.
+
 ## Process reading
 
 To identify games and wrapped apps, the mixer reads `/proc/<pid>/stat`, `cmdline` and `environ` for processes playing audio and their parent processes. Only Steam app ids are kept from the environment, nothing is logged, and nothing leaves your machine. Turn off **Identify Apps From Processes** in the plugin settings to skip it.

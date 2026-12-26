@@ -11,7 +11,7 @@ Rectangle {
     required property var node
     signal activated()
 
-    readonly property bool isActive: node === AudioService.sink
+    property bool isActive: node === AudioService.sink
 
     width: parent ? parent.width : 0
     height: 50

@@ -147,9 +147,10 @@ PluginComponent {
                     streamIdentity.readProcesses;
                     return streamIdentity.buildGroups(streamNodes);
                 }
-                readonly property var otherDevices: {
+                readonly property var otherDevices: outputDevices.filter(n => n !== AudioService.sink)
+                readonly property var outputDevices: {
                     const hidden = SessionData.hiddenOutputDeviceNames ?? [];
-                    return Pipewire.nodes.values.filter(n => n.audio && n.isSink && !n.isStream && n !== AudioService.sink && !hidden.includes(n.name));
+                    return Pipewire.nodes.values.filter(n => n.audio && n.isSink && !n.isStream && !hidden.includes(n.name));
                 }
 
                 Column {
@@ -401,6 +402,7 @@ PluginComponent {
                                 required property var modelData
                                 width: listColumn.width
                                 group: modelData
+                                outputs: popoutItem.outputDevices
                                 maxVol: popoutItem.maxStreamVol
                                 snapInterval: root.snapInterval
                             }

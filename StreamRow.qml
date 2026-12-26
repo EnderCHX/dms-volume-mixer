@@ -12,6 +12,7 @@ Column {
     id: streamRow
 
     required property var group
+    required property var outputs
     property int maxVol: 100
     property int snapInterval: 25
     property bool expanded: false
@@ -303,6 +304,12 @@ Column {
                 onPercentRequested: newValue => streamRow.setGroupVolume(newValue)
             }
         }
+    }
+
+    AppOutput {
+        width: streamRow.width
+        nodes: streamRow.nodes
+        outputs: streamRow.outputs
     }
 
     // === Per-stream sub-rows (expanded) ===
